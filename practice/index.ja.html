@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "Regression_model_lab_01_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>実戦演習場 — 4つの事業所で取っ手を回してみる · 回帰予測・分析大会</title><meta name="description" content="最小二乗・手がかり選び・勾配降下・ロジスティック回帰を架空の事業所で直接操作するシミュレーター。事業所ごとに課題3つ、自動判定。"><meta name="author" content="Ahn Sangsun">
+<meta property="og:title" content="実戦演習場 — 4つの事業所で取っ手を回してみる"><meta property="og:description" content="最小二乗・手がかり選び・勾配降下・ロジスティック回帰を架空の事業所で直接操作するシミュレーター。事業所ごとに課題3つ、自動判定。"><meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/Regression_model_lab_01/assets/img/og_practice.webp?v=94b84c98"><meta property="og:url" content="https://adminmrobo.github.io/Regression_model_lab_01/practice/index.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="実戦演習場 — 4つの事業所で取っ手を回してみる"><meta name="citation_author" content="Ahn Sangsun"><meta name="citation_publication_date" content="2026/11/27">
+<link rel="stylesheet" href="../assets/engine.css?v=2"><link rel="stylesheet" href="practice.css?v=2"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "실전 연습장 — 네 사업장에서 손잡이 돌려 보기", "description": "최소제곱·단서 고르기·경사 하강·로지스틱 회귀를 가상 사업장에서 직접 조작하는 시뮬레이터. 사업장마다 미션 3개, 자동 판정.", "inLanguage": "ko", "educationalLevel": "입문", "creator": {"@type": "Person", "name": "안상선", "url": "https://adminmrobo.github.io/who_am_i/who_am_i.html", "affiliation": "(주)M-Robo 대표"}, "isPartOf": "회귀 예측·분석 대회", "url": "https://adminmrobo.github.io/Regression_model_lab_01/practice/index.html"}</script><link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body><nav class="topnav" aria-label="シリーズ目次"><div class="wrap"><b>回帰予測・分析大会</b><a href="../index.html" class="">目次</a><a href="../part1_line.html" class="">1 直線を一本引く</a><a href="../part2_table.html" class="">2 手がかり複数と結果表</a><a href="../part3_resid.html" class="">3 残差が言うこと</a><a href="../part4_learn.html" class="">4 自分で見つけて下る</a><a href="../part5_curve.html" class="">5 曲線モデルと説明</a><a href="../part6_family.html" class="">6 回帰の家族</a><a href="../practice/index.html" class="on">実戦演習場</a></div></nav><figure class="cover"><picture><source type="image/webp" srcset="../assets/img/cover_practice.webp?v=85659028"><img src="../assets/img/cover_practice.png?v=e85aecfc" alt="白い壁の研究室の操縦室。画面4つにICE、RENT、GD、PASSのグラフが映っており、博士が色のついたボタンの付いた操縦桿の取っ手を握り、アバボット・シア・モア・ハルとX1・X2・X3が取り囲んでいる" width="1600" height="900"></picture></figure><header class="hero"><div class="wrap"><div class="kicker">回帰予測・分析大会 · 最後の章</div><h1>実践練習場</h1><p class="sub">6つのパートで学んだ取っ手を、架空の事業所で直接回してみます。数字はすべて教育用の例で、実際の店・家・学生とは関係ありません。ここで<b>検証データ</b>は、取っ手を選ぶときに使う「初めて見るデータ」です。アドレスの末尾に #ice, #rent, #gd, #pass を付けると、その事業所がすぐ開きます。</p>
+<div style="margin-top:18px"><div class="dialog"><div class="say doc"><img class="px " data-spr="doc:smile" alt="" aria-hidden="true" width="64" height="64"><div><span class="who">博士</span>事業所ごとに課題が3つあります。① 最も良い取っ手を見つける ② わなを直接見る ③ 条件を変えても結論が保たれるか確認する。判定は検証データだけで行います。</div></div></div></div></div></header>
+<main class="wrap stack" style="padding-bottom:40px"><div class="tabs" role="tablist" aria-label="事業所を選ぶ"><button data-t="ice">① アイスクリーム店(最小二乗)</button><button data-t="rent">② 家賃事務所(手がかり選び)</button><button data-t="gd">③ 学習工場(勾配降下)</button><button data-t="pass">④ 合格相談室(ロジスティック)</button></div>
+<section class="scene" id="sc-ice"><div class="stack" style="gap:22px">
+<div class="situ"><b>状況</b> — 夏のアイスクリーム店です。過去20日の気温と販売量で直線を決め、これから来る200日(検証データ)の販売量を当てなければなりません。天気が気まぐれなほど(ノイズ)販売量はばらつきます。</div>
+<div class="board"><div class="env"><div class="lbl">🟢 環境条件(外の事情)</div><label>天気の気まぐれさ(ノイズの大きさ、個) = <span id="ice-v1"></span><input type="range" id="ice-s1" min="5" max="40" step="1" value="18"></label></div><div class="dec"><div class="lbl">🔵 自分の決定</div><label>傾き β₁ (気温1°Cごとに何個) = <span id="ice-v2"></span><input type="range" id="ice-s2" min="2" max="10" step="0.1" value="4"></label><label>切片 β₀ (個) = <span id="ice-v3"></span><input type="range" id="ice-s3" min="-80" max="120" step="1" value="60"></label></div></div>
+<div class="stat four" id="ice-score"></div>
+<div class="row"><div class="plot" id="ice-p"></div><div class="plot" id="ice-c"></div></div>
+<div class="dialog" id="ice-talk"></div>
+<div class="missions"><b>課題</b> <span class="note">(取っ手を動かすと判定が始まります)</span><ol id="ice-ms"></ol></div>
+<div class="review"><b>学んだ場所を見直す</b> — <a href="../part1_line.html#ch3">第3章 最小二乗</a> · <a href="../part1_line.html#ch4">第4章 R²・RMSE</a></div></div></section><section class="scene" id="sc-rent"><div class="stack" style="gap:22px">
+<div class="situ"><b>状況</b> — ワンルームの家賃事務所です。手がかり10個(広さ・駅までの距離・階数と、無関係な手がかり7個)のうち、どれを使うか選んで家賃を当てます。集めた記録(訓練データ)が少ないときと多いときを比べてみてください。</div>
+<div class="board"><div class="env"><div class="lbl">🟢 環境条件(外の事情)</div><label>集めた記録の数 n (件) = <span id="rent-v1"></span><input type="range" id="rent-s1" min="15" max="80" step="5" value="20"></label></div><div class="dec"><div class="lbl">🔵 自分の決定</div><div class="chk" id="rent-chk"></div></div></div>
+<div class="stat four" id="rent-score"></div>
+<div class="row"><div class="plot" id="rent-p"></div><div class="plot" id="rent-c"></div></div>
+<div class="dialog" id="rent-talk"></div>
+<div class="missions"><b>課題</b> <span class="note">(取っ手を動かすと判定が始まります)</span><ol id="rent-ms"></ol></div>
+<div class="review"><b>学んだ場所を見直す</b> — <a href="../part2_table.html#ch8">第8章 手がかりの選び方</a> · <a href="../part2_table.html#ch7">第7章 結果表</a></div></div></section><section class="scene" id="sc-gd"><div class="stack" style="gap:22px">
+<div class="situ"><b>状況</b> — 学習工場です。家賃モデル(手がかり3つ)を勾配降下で学習させます。学習率と歩数を決めてください。手がかりを標準化したかどうかで、適した学習率が大きく変わります。</div>
+<div class="board"><div class="env"><div class="lbl">🟢 環境条件(外の事情)</div><button type="button" id="gd-b" class="on">手がかりの標準化: オン</button></div><div class="dec"><div class="lbl">🔵 自分の決定</div><label>学習率 η (log₁₀) = <span id="gd-v1"></span><input type="range" id="gd-s1" min="-4" max="0.3" step="0.1" value="-1.5"></label><label>歩数 = <span id="gd-v2"></span><input type="range" id="gd-s2" min="5" max="200" step="5" value="30"></label></div></div>
+<div class="stat four" id="gd-score"></div>
+<div class="row"><div class="plot" id="gd-p"></div><div class="plot" id="gd-c"></div></div>
+<div class="dialog" id="gd-talk"></div>
+<div class="missions"><b>課題</b> <span class="note">(取っ手を動かすと判定が始まります)</span><ol id="gd-ms"></ol></div>
+<div class="review"><b>学んだ場所を見直す</b> — <a href="../part4_learn.html#ch15">第15章 勾配降下</a> · <a href="../part4_learn.html#ch16">第16章 学習率</a></div></div></section><section class="scene" id="sc-pass"><div class="stack" style="gap:22px">
+<div class="situ"><b>状況</b> — 合格相談室です。勉強時間から合格確率を知らせ、確率が基準線を超えたら「合格圏」と案内します。モデルと基準線を決めてください。試験がばらつくほど(混ざり)勉強時間だけでは分けにくくなります。</div>
+<div class="board"><div class="env"><div class="lbl">🟢 環境条件(外の事情)</div><label>試験のばらつき(混ざり) = <span id="pass-v1"></span><input type="range" id="pass-s1" min="0.5" max="3" step="0.1" value="1"></label></div><div class="dec"><div class="lbl">🔵 自分の決定</div><label>合格圏の基準線(確率) = <span id="pass-v2"></span><input type="range" id="pass-s2" min="0.1" max="0.9" step="0.05" value="0.5"></label><div class="btns"><button type="button" id="pass-b1" class="on">ロジスティック</button><button type="button" id="pass-b2">0・1の直線</button></div></div></div>
+<div class="stat four" id="pass-score"></div>
+<div class="row"><div class="plot" id="pass-p"></div><div class="plot" id="pass-c"></div></div>
+<div class="dialog" id="pass-talk"></div>
+<div class="missions"><b>課題</b> <span class="note">(取っ手を動かすと判定が始まります)</span><ol id="pass-ms"></ol></div>
+<div class="review"><b>学んだ場所を見直す</b> — <a href="../part6_family.html#ch26">第26章 ロジスティック</a> · <a href="../part6_family.html#battle">決勝ラウンド</a></div></div></section>
+<div class="limit"><b>締めくくりの質問</b> — 4つの事業所すべてで「訓練データで一番良さそうな選択」と「検証データで一番良い選択」は同じでしたか？ノイズ、記録の数、手がかりの単位、試験の混ざりが変わると、一番良い方法と取っ手も変わります。だから実際の仕事では、必ず別に取っておいたデータで確かめ、残差をのぞき込みます。<br><span class="note">モデルの限界: すべてのデータは手がかりをいくつかに絞って単純化した例です。数字は教育用の例で、実際の経営・投資・進学の判断の根拠ではありません。</span></div></main><footer><div class="wrap stack" style="gap:16px"><div class="nextprev"><a href="../part6_family.html">← パート6 回帰の家族</a><a href="../index.html">目次へ →</a></div>
+<p>文 · 安相宣 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · (株)M-Robo 代表</p>
+<p class="note">数字はすべて、このシリーズが作った教育用の例データで計算しました。実際の店・生徒・家とは関係ありません。</p></div></footer>
+<script src="../assets/sprites.js"></script><script src="../assets/reg.js"></script><script src="../assets/data.js"></script><script src="../assets/engine.js"></script><script src="practice.js"></script></body></html>

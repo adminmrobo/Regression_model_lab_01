@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "Regression_model_lab_01_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实战练习场 — 在四个工作场所转动旋钮 · 回归预测·分析大赛</title><meta name="description" content="在虚拟工作场所直接操作最小二乘、选线索、梯度下降与逻辑回归的模拟器。每个工作场所有 3 项任务，自动判定。"><meta name="author" content="Ahn Sangsun">
+<meta property="og:title" content="实战练习场 — 在四个工作场所转动旋钮"><meta property="og:description" content="在虚拟工作场所直接操作最小二乘、选线索、梯度下降与逻辑回归的模拟器。每个工作场所有 3 项任务，自动判定。"><meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/Regression_model_lab_01/assets/img/og_practice.webp?v=94b84c98"><meta property="og:url" content="https://adminmrobo.github.io/Regression_model_lab_01/practice/index.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="实战练习场 — 在四个工作场所转动旋钮"><meta name="citation_author" content="Ahn Sangsun"><meta name="citation_publication_date" content="2026/11/27">
+<link rel="stylesheet" href="../assets/engine.css?v=2"><link rel="stylesheet" href="practice.css?v=2"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "실전 연습장 — 네 사업장에서 손잡이 돌려 보기", "description": "최소제곱·단서 고르기·경사 하강·로지스틱 회귀를 가상 사업장에서 직접 조작하는 시뮬레이터. 사업장마다 미션 3개, 자동 판정.", "inLanguage": "ko", "educationalLevel": "입문", "creator": {"@type": "Person", "name": "안상선", "url": "https://adminmrobo.github.io/who_am_i/who_am_i.html", "affiliation": "(주)M-Robo 대표"}, "isPartOf": "회귀 예측·분석 대회", "url": "https://adminmrobo.github.io/Regression_model_lab_01/practice/index.html"}</script><link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body><nav class="topnav" aria-label="系列目录"><div class="wrap"><b>回归预测·分析大赛</b><a href="../index.html" class="">目录</a><a href="../part1_line.html" class="">1 画一条线</a><a href="../part2_table.html" class="">2 多个线索与结果表</a><a href="../part3_resid.html" class="">3 残差在说什么</a><a href="../part4_learn.html" class="">4 自己找下坡</a><a href="../part5_curve.html" class="">5 曲线模型与解释</a><a href="../part6_family.html" class="">6 回归家族</a><a href="../practice/index.html" class="on">实战练习场</a></div></nav><figure class="cover"><picture><source type="image/webp" srcset="../assets/img/cover_practice.webp?v=85659028"><img src="../assets/img/cover_practice.png?v=e85aecfc" alt="白墙的研究室操控室。四块屏幕上显示 ICE、RENT、GD、PASS 图表，博士握着带彩色按钮的操纵杆，算盘宝、西娅、茉雅、Haru 与 X1·X2·X3 围在一旁。" width="1600" height="900"></picture></figure><header class="hero"><div class="wrap"><div class="kicker">回归预测·分析大赛 · 最后一章</div><h1>实战练习场</h1><p class="sub">在虚拟工作场所亲手转动前六部分学过的旋钮。数字全是教学示例，与任何真实的店铺、房屋或学生无关。这里的<b>验证数据</b>是调整旋钮时使用的「未见过的数据」。在网址末尾加上 #ice、#rent、#gd、#pass 即可直接打开对应的工作场所。</p>
+<div style="margin-top:18px"><div class="dialog"><div class="say doc"><img class="px " data-spr="doc:smile" alt="" aria-hidden="true" width="64" height="64"><div><span class="who">博士</span>每个工作场所有三项任务：① 找到最好的旋钮 ② 亲眼看看陷阱 ③ 改变条件后确认结论是否依然成立。判定只看验证数据。</div></div></div></div></div></header>
+<main class="wrap stack" style="padding-bottom:40px"><div class="tabs" role="tablist" aria-label="选择工作场所"><button data-t="ice">① 冰淇淋店（最小二乘）</button><button data-t="rent">② 月租事务所（选线索）</button><button data-t="gd">③ 学习工厂（梯度下降）</button><button data-t="pass">④ 录取咨询室（逻辑回归）</button></div>
+<section class="scene" id="sc-ice"><div class="stack" style="gap:22px">
+<div class="situ"><b>情境</b> — 夏天的冰淇淋店。用过去 20 天的气温与销量定出直线，要预测接下来 200 天（验证数据）的销量。天气越多变（噪声），销量就越参差不齐。</div>
+<div class="board"><div class="env"><div class="lbl">🟢 环境条件（外部情况）</div><label>天气多变（噪声大小，个） = <span id="ice-v1"></span><input type="range" id="ice-s1" min="5" max="40" step="1" value="18"></label></div><div class="dec"><div class="lbl">🔵 我的决定</div><label>斜率 β₁（气温每升 1°C 增加几个） = <span id="ice-v2"></span><input type="range" id="ice-s2" min="2" max="10" step="0.1" value="4"></label><label>截距 β₀（个） = <span id="ice-v3"></span><input type="range" id="ice-s3" min="-80" max="120" step="1" value="60"></label></div></div>
+<div class="stat four" id="ice-score"></div>
+<div class="row"><div class="plot" id="ice-p"></div><div class="plot" id="ice-c"></div></div>
+<div class="dialog" id="ice-talk"></div>
+<div class="missions"><b>任务</b> <span class="note">（移动旋钮后即开始判定）</span><ol id="ice-ms"></ol></div>
+<div class="review"><b>回顾学过的地方</b> — <a href="../part1_line.html#ch3">第 3 章 最小二乘</a> · <a href="../part1_line.html#ch4">第 4 章 R²·RMSE</a></div></div></section><section class="scene" id="sc-rent"><div class="stack" style="gap:22px">
+<div class="situ"><b>情境</b> — 单间公寓的月租事务所。从 10 个线索（面积、离车站距离、楼层，以及 7 个无关线索）中选择用哪些来预测月租。比较收集的记录（训练数据）少时与多时的情况。</div>
+<div class="board"><div class="env"><div class="lbl">🟢 环境条件（外部情况）</div><label>收集的记录数 n（处） = <span id="rent-v1"></span><input type="range" id="rent-s1" min="15" max="80" step="5" value="20"></label></div><div class="dec"><div class="lbl">🔵 我的决定</div><div class="chk" id="rent-chk"></div></div></div>
+<div class="stat four" id="rent-score"></div>
+<div class="row"><div class="plot" id="rent-p"></div><div class="plot" id="rent-c"></div></div>
+<div class="dialog" id="rent-talk"></div>
+<div class="missions"><b>任务</b> <span class="note">（移动旋钮后即开始判定）</span><ol id="rent-ms"></ol></div>
+<div class="review"><b>回顾学过的地方</b> — <a href="../part2_table.html#ch8">第 8 章 选线索</a> · <a href="../part2_table.html#ch7">第 7 章 结果表</a></div></div></section><section class="scene" id="sc-gd"><div class="stack" style="gap:22px">
+<div class="situ"><b>情境</b> — 学习工厂。用梯度下降训练月租模型（3 个线索）。请设定学习率与步数。是否对线索做了标准化，会大大改变合适的学习率。</div>
+<div class="board"><div class="env"><div class="lbl">🟢 环境条件（外部情况）</div><button type="button" id="gd-b" class="on">线索标准化：开</button></div><div class="dec"><div class="lbl">🔵 我的决定</div><label>学习率 η（log₁₀） = <span id="gd-v1"></span><input type="range" id="gd-s1" min="-4" max="0.3" step="0.1" value="-1.5"></label><label>步数 = <span id="gd-v2"></span><input type="range" id="gd-s2" min="5" max="200" step="5" value="30"></label></div></div>
+<div class="stat four" id="gd-score"></div>
+<div class="row"><div class="plot" id="gd-p"></div><div class="plot" id="gd-c"></div></div>
+<div class="dialog" id="gd-talk"></div>
+<div class="missions"><b>任务</b> <span class="note">（移动旋钮后即开始判定）</span><ol id="gd-ms"></ol></div>
+<div class="review"><b>回顾学过的地方</b> — <a href="../part4_learn.html#ch15">第 15 章 梯度下降</a> · <a href="../part4_learn.html#ch16">第 16 章 学习率</a></div></div></section><section class="scene" id="sc-pass"><div class="stack" style="gap:22px">
+<div class="situ"><b>情境</b> — 录取咨询室。根据学习时间告诉人们录取概率，概率超过门槛就告知「录取圈」。请选择模型与门槛。考试越参差不齐（混杂），仅凭学习时间就越难区分。</div>
+<div class="board"><div class="env"><div class="lbl">🟢 环境条件（外部情况）</div><label>考试的参差程度（混杂） = <span id="pass-v1"></span><input type="range" id="pass-s1" min="0.5" max="3" step="0.1" value="1"></label></div><div class="dec"><div class="lbl">🔵 我的决定</div><label>录取圈门槛（概率） = <span id="pass-v2"></span><input type="range" id="pass-s2" min="0.1" max="0.9" step="0.05" value="0.5"></label><div class="btns"><button type="button" id="pass-b1" class="on">逻辑</button><button type="button" id="pass-b2">0·1 直线</button></div></div></div>
+<div class="stat four" id="pass-score"></div>
+<div class="row"><div class="plot" id="pass-p"></div><div class="plot" id="pass-c"></div></div>
+<div class="dialog" id="pass-talk"></div>
+<div class="missions"><b>任务</b> <span class="note">（移动旋钮后即开始判定）</span><ol id="pass-ms"></ol></div>
+<div class="review"><b>回顾学过的地方</b> — <a href="../part6_family.html#ch26">第 26 章 逻辑回归</a> · <a href="../part6_family.html#battle">决赛回合</a></div></div></section>
+<div class="limit"><b>结尾问题</b> — 在四个工作场所中，「训练数据上看起来最好的选择」与「验证数据上最好的选择」是否一致？噪声、记录数、线索的单位、考试的混杂程度一变，最好的方法与旋钮也会改变。所以在实际工作中，总要用单独留出的数据来确认，并查看残差。<br><span class="note">模型的局限：所有数据都是用少量线索简化制作的示例。数字是教学示例，不能作为实际经营、投资或升学决策的依据。</span></div></main><footer><div class="wrap stack" style="gap:16px"><div class="nextprev"><a href="../part6_family.html">← 第 6 部分 回归家族</a><a href="../index.html">前往目录 →</a></div>
+<p>作者 · 安相善 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · (株)M-Robo 代表</p>
+<p class="note">所有数字均由本系列制作的教学示例数据计算得出，与真实的店铺、学生、房屋无关。</p></div></footer>
+<script src="../assets/sprites.js"></script><script src="../assets/reg.js"></script><script src="../assets/data.js"></script><script src="../assets/engine.js"></script><script src="practice.js"></script></body></html>
