@@ -14,7 +14,7 @@ hero=[('doc','smile','회귀 예측·분석 대회에 오신 걸 환영해요. �
 plain=('점(데이터)들 사이로 직선 하나를 긋고, 그 직선으로 모르는 숫자를 맞힙니다. 이 일을 <b>회귀</b>라고 해요.',
  '"공부를 1시간 더 하면 점수가 몇 점 오르나"처럼, 숫자와 숫자 사이의 관계를 한 줄로 요약해 줍니다. 모든 회귀 모델이 여기서 출발해요.',
  '가게의 다음 주 판매량, 집값, 전기 사용량, 배달 시간처럼 "얼마나?"를 묻는 일에 가장 먼저 쓰는 도구입니다.'),
-abbr=['OLS','R²','RMSE','MSE'],
+abbr=['OLS','R²','RMSE','MSE','MAE'],
 why='''<div class="dialog">
 <div class="say doc"><img class="px" data-spr="doc:smile" alt="" aria-hidden="true"><div><span class="who">박사</span>회귀는 크게 두 가지 일을 합니다. ① <b>예측</b> — 모르는 숫자를 맞히기. ② <b>분석</b> — "무엇이 얼마나 영향을 주나"를 숫자로 말하기. 이 대회는 두 가지를 모두 겨룹니다.</div></div>
 <div class="say sia"><img class="px" data-spr="sia:think" alt="" aria-hidden="true"><div><span class="who">인턴1 시아</span>분류 대회에서는 "어느 편인가"를 맞혔잖아요. 이번엔 "몇 점인가"를 맞히는 거네요.</div></div>
@@ -88,7 +88,7 @@ dict(id='ch3',num='챕터 3',title='가장 좋은 직선 — 잔차 제곱의 �
  limit='제곱 때문에 <b>크게 튀는 점 하나</b>가 직선을 크게 끌어당길 수 있어요(파트 3 챕터 13). 그리고 직선을 찾았다고 끝이 아닙니다. 이 직선이 얼마나 잘 맞는지 숫자로 말해야 해요.',
  code=[('from sklearn.linear_model import LinearRegression','최소제곱 회귀 도구를 불러오기'),('m = LinearRegression().fit(X, y)','최소제곱 직선 찾기'),('m.intercept_, m.coef_','절편 β₀과 기울기 β₁ → 43.9, 5.05')],
  quiz=dict(q='최소제곱법이 가장 작게 만드는 것은?',opts=['잔차의 합','잔차 제곱의 합','점과 직선 사이 가장 큰 거리'],ans=1,ok='잔차를 제곱해서 더한 값(SSE)이에요. 그냥 합은 늘 0이 됩니다.',no='+와 −가 서로 지워지지 않게 하려면 잔차에 무엇을 했나요?')),
-dict(id='ch4',num='챕터 4',title='얼마나 잘 맞나? — R²와 평균 빗나감',tags=['방법: R², RMSE','일상: 평균으로만 찍기와 비교'],concept=T+'r-squared',model=False,
+dict(id='ch4',num='챕터 4',title='얼마나 잘 맞나? — R²와 평균 빗나감',tags=['방법: R², RMSE, MAE','일상: 평균으로만 찍기와 비교'],concept=T+'r-squared',model=False,
  open=[('doc','smile','직선 없이, 모든 친구에게 그냥 반 평균 71.7점이라고 찍으면 얼마나 빗나갈까요? 직선을 쓰면 그 빗나감이 얼마나 줄어들까요?'),
        ('x2','happy','"평균으로 찍기"를 기준으로 삼으면 직선이 얼마나 나아졌는지 알 수 있겠어요.')],
  why=('직선을 찾았지만 "얼마나 잘 맞나"를 숫자로 말해야 다른 모델과 비교할 수 있어요.','제곱합 11.4는 단위가 점²이고, 데이터가 많아지면 커지기만 해서 비교가 어려워요.','<b>R²</b> = 평균으로 찍었을 때의 빗나감 중 직선이 줄인 비율(0~1). <b>RMSE(평균 빗나감)</b> = 원래 단위로 "평균 몇 점쯤 빗나가나".','시험 점수 예측을 "평균 찍기" 대비 몇 % 개선했나(R²)와 "평균 몇 점 틀리나"(RMSE)로 두 번 말하는 것과 같아요.'),
@@ -106,8 +106,9 @@ dict(id='ch4',num='챕터 4',title='얼마나 잘 맞나? — R²와 평균 빗�
  panel='<div class="row"><div class="plot" id="p4"></div><div class="ctrl"><label>흩어짐(잡음) 크기 = <span id="v4">2</span>점<input type="range" id="s4" min="0" max="16" step="1" value="2"></label><div class="btns"><button type="button" id="b4a" class="on">직선</button><button type="button" id="b4b">평균으로만 찍기</button></div><div class="bars" id="r4b"></div><div class="stat" id="r4"></div></div></div>',
  aicheck='<p>모아가 가져온 결과: <b>"공부 시간 → 점수 모델, R² = 0.995! 거의 완벽하니 더 볼 것 없어요."</b></p><p>확인할 것: ① 이 R²는 직선을 만든 <b>바로 그 10명</b>으로 잰 값이에요. 처음 보는 친구에게도 그럴지는 몰라요. ② 챕터 1 실험의 잔차를 순서대로 보면 처음엔 −, 가운데는 +, 마지막 10시간은 −2.4예요. 끝에서 점수가 덜 오르는(휘는) 신호일 수 있어요. ③ R²가 높아도 모양이 틀릴 수 있다는 것, 파트 3에서 잔차 그림으로 자세히 봅니다.</p>',
  explain='<ol><li>SST는 "직선 없이 평균만 썼을 때"의 빗나감, SSE는 "직선을 썼을 때"의 빗나감이에요.</li><li>R²는 그 차이의 비율입니다. 0.995는 "흩어짐의 99.5%를 공부 시간 직선이 설명한다"는 뜻이에요.</li><li>RMSE는 원래 단위라서 업무 말로 바꾸기 좋아요. "평균 약 1.1점 빗나간다".</li><li>대회에서는 <b>처음 보는 데이터의 RMSE</b>로 판정해요. 훈련 데이터의 R²는 자기 숙제를 자기가 채점한 점수와 같거든요.</li></ol><p><b>해석</b> — 잡음이 커지면 기울기는 그대로여도 R²가 떨어집니다. "R²가 낮다 = 관계가 없다"가 아니라 "관계는 있어도 다른 이유로 흩어진 몫이 크다"일 수 있어요.</p>',
+ more=('RMSE 말고 MAE라는 점수도 있던데요?','<b>MAE(절댓값 평균 빗나감)</b>는 빗나감을 제곱하지 않고 크기(절댓값)만 모아 평균 낸 값이에요. MAE = Σ|yᵢ − ŷᵢ| ÷ n<br><b>숫자로 한 번 해 보기</b> — 챕터 3의 잔차 −5, +10, −5: MAE = (5 + 10 + 5) ÷ 3 ≈ <b>6.7점</b>, RMSE ≈ <b>7.1점</b>. 공부 시간 표 10명: MAE ≈ <b>0.90점</b>, RMSE ≈ <b>1.07점</b>.<br><b>둘은 언제 달라지나</b> — 빗나감이 5, 5, 5인 모델과 0, 0, 15인 모델은 MAE가 둘 다 <b>5점</b>이에요. 그런데 RMSE는 5점과 <b>약 8.7점</b>으로 갈립니다. 제곱하면 크게 빗나간 한 번이 무겁게 세어지기 때문이에요.<br><b>어느 쪽을 쓰나</b> — 한 번 크게 틀리면 곤란한 일(재고가 바닥나는 날)에는 RMSE, 모든 빗나감을 똑같이 세고 싶을 때(배달 시간이 평균 몇 분 틀리나)에는 MAE가 잘 맞아요. RMSE는 늘 MAE보다 크거나 같습니다.'),
  limit='단서가 공부 시간 하나뿐이에요. 실제 점수에는 잠, 숙제, 컨디션도 영향을 줘요. 단서가 여러 개면 직선이 어떻게 바뀌는지, 각 단서의 몫을 어떻게 읽는지가 <b>파트 2</b>의 주제입니다.',
- code=[('from sklearn.metrics import r2_score, mean_squared_error','점수 도구를 불러오기'),('r2_score(y, y_hat)','R² → 0.995'),('mean_squared_error(y, y_hat) ** 0.5','RMSE(평균 빗나감) → 1.07점')],
+ code=[('from sklearn.metrics import r2_score, mean_squared_error, mean_absolute_error','점수 도구를 불러오기'),('r2_score(y, y_hat)','R² → 0.995'),('mean_squared_error(y, y_hat) ** 0.5','RMSE(평균 빗나감) → 1.07점'),('mean_absolute_error(y, y_hat)','MAE(절댓값 평균 빗나감) → 0.90점')],
  quiz=dict(q='R² = 0.75의 뜻으로 맞는 것은?',opts=['예측의 75%가 정확히 맞았다','평균으로 찍었을 때의 빗나감(제곱합) 중 75%를 직선이 줄였다','75점짜리 모델이다'],ans=1,ok='R² = 1 − SSE ÷ SST, 즉 줄인 비율이에요.',no='R²를 만드는 두 제곱합 SST와 SSE가 각각 무엇이었는지 떠올려 보세요.')),
 ],
 battle=dict(id='arena1',round='라운드 1',title='두 점 잇기 대 최소제곱 — 아이스크림 판매량 맞히기',ntest=100,metric='평균 빗나감(RMSE, 개)',
@@ -142,12 +143,13 @@ nodes=[
  (T+'sse','Metric','잔차 제곱합(SSE)','Sum of squared errors','#ch3',1,'잔차를 제곱해 더한 값','regression-basics'),
  (T+'r-squared','Metric','결정계수 R²','R-squared','#ch4',1,'평균으로 찍을 때의 흩어짐 중 모델이 줄인 비율','evaluation'),
  (T+'rmse','Metric','평균 빗나감(RMSE)','Root mean squared error','#ch4',1,'빗나감 제곱의 평균에 루트. 원래 단위','evaluation'),
+ (T+'mae','Metric','절댓값 평균 빗나감(MAE)','Mean absolute error','#ch4',1,'빗나감 크기(절댓값)의 평균. 큰 빗나감을 RMSE보다 가볍게 센다','evaluation'),
  (T+'spring-analogy','Analogy','용수철 균형','Springs analogy','#ch3',1,'점마다 용수철로 당길 때 균형 자리가 최소제곱 직선','regression-basics'),
 ]
 ,edges=[
  (T+'residual','lab:partOf',T+'regression','#ch1'),(T+'regression','lab:hasLimitation',T+'extrapolation','#ch1'),(T+'correlation','lab:prerequisiteOf',T+'regression','#ch2'),
  (T+'spearman','lab:contrastsWith',T+'correlation','#ch2'),(T+'sse','lab:partOf',T+'least-squares','#ch3'),(T+'least-squares','lab:addressedBy',T+'regression','#ch3'),
- (T+'r-squared','lab:relatedTo',T+'sse','#ch4'),(T+'rmse','lab:relatedTo',T+'sse','#ch4'),(T+'spring-analogy','lab:analogyOf',T+'least-squares','#ch3'),
+ (T+'r-squared','lab:relatedTo',T+'sse','#ch4'),(T+'rmse','lab:relatedTo',T+'sse','#ch4'),(T+'mae','lab:contrastsWith',T+'rmse','#ch4'),(T+'spring-analogy','lab:analogyOf',T+'least-squares','#ch3'),
  (T+'regression','lab:broader','lab:topic/regression','#ch1'),(T+'correlation','lab:broader','lab:topic/statistics','#ch2'),(T+'r-squared','lab:broader','lab:topic/evaluation','#ch4'),
  (T+'spearman','lab:assertedIn','lab:work/spearman2026infographic','#ch2'),(T+'least-squares','lab:assertedIn','lab:work/insightforge2026ols','#ch3'),
 ],

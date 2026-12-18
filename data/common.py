@@ -30,6 +30,7 @@ ABBR={
  'R²':('결정계수','R-squared. 데이터가 흩어진 정도 중 모델이 설명한 비율. 0~1'),
  'RMSE':('평균 빗나감(제곱근 평균 제곱오차)','Root Mean Squared Error. 빗나감을 제곱해 평균 내고 루트를 씌운 값. 원래 단위로 "평균 몇 개쯤 빗나가나"'),
  'MSE':('평균 제곱오차','Mean Squared Error. 빗나감 제곱의 평균'),
+ 'MAE':('절댓값 평균 빗나감','Mean Absolute Error. 빗나감의 크기(절댓값)를 평균 낸 값. 크게 빗나간 한 번을 RMSE보다 가볍게 센다'),
  'AIC':('아카이케 정보 기준','Akaike Information Criterion. 잘 맞는 정도와 단서 개수를 함께 따지는 점수. 낮을수록 좋다'),
  'SE':('표준오차','Standard Error. 데이터를 다시 모으면 계수가 얼마나 흔들릴지 나타내는 폭'),
  'VIF':('분산 팽창 인자','Variance Inflation Factor. 단서끼리 겹쳐서 계수의 흔들림이 몇 배 커졌는지'),

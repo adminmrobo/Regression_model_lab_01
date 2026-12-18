@@ -32,6 +32,7 @@ def build(g):
 <tr><td>5 곡선 모델과 설명</td><td>숫자 · 구역별·잔차 고치기</td><td>부등식, 경우의 수</td><td>모양을 미리 정하기 어렵고, 큰 모델은 설명이 어렵다</td></tr>
 <tr><td>6 회귀의 가족</td><td>확률·개수·범위 · 가능도·핀볼 손실</td><td>지수·로그함수</td><td>맞히는 것이 이어지는 숫자가 아닐 때</td></tr></table></div></div></section>'''
     h+='''<section class="sec" id="how"><div class="wrap stack"><h2>읽는 법</h2><div class="three"><div><b>① 그림부터</b>챕터마다 실험 패널이 있어요. 점을 끌고 손잡이를 돌려 본 뒤 설명을 읽으면 훨씬 쉬워요.</div><div><b>② 하루의 질문 상자</b>수식이 나오면 하루가 대신 묻고, 기호 하나씩 읽는 법과 뜻을 붙였어요. 작은 숫자로 한 번 같이 계산합니다.</div><div><b>③ AI 판단 코너</b>주판봇·모아가 가져온 "R² 0.99!" 같은 결과, 인포그래픽의 오류를 그대로 믿어도 되는지 확인하는 연습이에요.</div></div>
+<p class="read"><b>공식 한 장</b> — 여섯 파트에서 가장 자주 쓰는 회귀 공식 9개(선형회귀·MSE·경사 하강·정규방정식·릿지·라쏘·MAE·RMSE·R²·다중·다항·로지스틱)를 작은 숫자 예시와 함께 한 쪽에 모았어요. 다른 공식표와 기호가 다른 곳도 맞춰 두었습니다. → <a href="formulas.html">공식 한 장 보기</a></p>
 <details open><summary>기호 사전 — 막히면 여기로 돌아오세요</summary><div class="tbl"><table><tr><th>기호</th><th>읽는 법</th><th>뜻</th><th>처음 나오는 곳</th></tr>
 <tr><td>x, y, ŷ</td><td>엑스, 와이, 와이 햇</td><td>단서, 맞히려는 값, 모델의 예측</td><td><a href="part1_line.html#ch1">챕터 1</a></td></tr>
 <tr><td>β₀, β₁, ε</td><td>베타 영, 베타 일, 엡실론</td><td>절편, 기울기, 오차</td><td><a href="part1_line.html#ch1">챕터 1</a></td></tr>
