@@ -65,4 +65,10 @@ chk('포아송 처음 보는 데이터',rmse(po.predict(sm.add_constant(A(c['xte
 import statsmodels.formula.api as smf, pandas as pd
 dd=pd.DataFrame({'x':D['deliv']['x'],'y':D['deliv']['y']});q9=smf.quantreg('y~x',dd).fit(q=0.9).params;chk('90% 선 5km',q9['Intercept']+5*q9['x'],32.6,0.05)
 yy=A(au['y']);ml=ols(np.c_[A(au['x'])[1:],yy[:-1]],yy[1:]);chk('어제 기온 넣은 DW',dw(ml.resid),1.70,0.005);chk('어제 기온 넣은 R²',ml.rsquared,0.83,0.005)
+# 챕터 4 MAE · 공식 한 장(formulas.html)
+chk('MAE 공부 시간',np.mean(np.abs(ols(A(D['study']['x']),A(D['study']['y'])).resid)),0.90,0.005)
+chk('MAE 잔차 −5,10,−5',np.mean(np.abs([-5,10,-5])),6.7,0.05);chk('RMSE 잔차 −5,10,−5',rmse([-5,10,-5],0),7.1,0.05)
+chk('RMSE 잔차 0,0,15',rmse([0,0,15],0),8.7,0.05)
+X3=np.c_[np.ones(3),[1,2,3]];b3=np.linalg.solve(X3.T@X3,X3.T@A([20,50,50.]));chk('정규방정식 β₀',b3[0],10,1e-9);chk('정규방정식 β₁',b3[1],15,1e-9)
+chk('σ(2)',1/(1+np.exp(-2)),0.88,0.005)
 print(f'\n통과 {ok[0]}개, 실패 {ok[1]}개')

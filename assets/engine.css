@@ -150,3 +150,10 @@ footer{padding:40px 0 60px;border-top:1px solid var(--rule);color:var(--sub);fon
 .chk{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 10px;font-size:.9rem}.chk label{flex-direction:row!important;align-items:center;gap:6px;font-weight:500!important}
 .ctrl .chk label{display:flex!important}
 @media (max-width:860px){.map{grid-template-columns:1fr 1fr}}
+/* 공식 한 장 (formulas.html) */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.fcard{position:relative;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.fcard h3{font-size:1.02rem;padding-right:40px}
+.fcard .fnum{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;background:var(--doc);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.fcard .eqn{font-size:1.05rem}
+.fcard .try{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:.93rem}

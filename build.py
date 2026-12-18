@@ -12,7 +12,7 @@ def say(who,mood,text):
 def dialog(lines,cls='dialog'):
     return f'<div class="{cls}">'+''.join(say(*l) for l in lines)+'</div>'
 def nav(cur):
-    items=[('index.html','목차')]+[(p['file'],p['navname']) for p in PARTS]+[('practice/index.html','실전 연습장')]
+    items=[('index.html','목차')]+[(p['file'],p['navname']) for p in PARTS]+[('formulas.html','공식 한 장'),('practice/index.html','실전 연습장')]
     pre='../' if cur=='practice' else ''
     return '<nav class="topnav" aria-label="시리즈 목차"><div class="wrap"><b>회귀 예측·분석 대회</b>'+''.join(
         f'<a href="{pre}{f}" class="{"on" if f.startswith(cur) else ""}">{n}</a>' for f,n in items)+'</div></nav>'
@@ -173,7 +173,7 @@ if __name__=='__main__':
         except ModuleNotFoundError: print('skip',p['slug']); continue
         P=dict(p,**m.PAGE)
         print(P['file'],page(P,i))
-    for _m in ['index_page','practice_page']:
+    for _m in ['index_page','practice_page','formulas_page']:
         try: importlib.import_module(_m).build(globals())
         except ModuleNotFoundError: print('skip',_m)
     # 그림 주소에 내용 해시를 붙여, 그림을 바꾸면 브라우저·공유 미리보기가 옛 그림을 다시 쓰지 않게 한다
@@ -185,7 +185,7 @@ if __name__=='__main__':
         f=m.group(2);h=hashlib.md5(open(f,'rb').read()).hexdigest()[:8]
         return f'{m.group(1)}{f}?v={h}'
     import os
-    for fn in ['index.html','practice/index.html']+[p['file'] for p in PARTS]:
+    for fn in ['index.html','practice/index.html','formulas.html']+[p['file'] for p in PARTS]:
         if not os.path.exists(fn): continue
         t=open(fn).read()
         # 웹피를 못 여는 브라우저를 위해 PNG(2배) 대체 그림

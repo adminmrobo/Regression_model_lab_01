@@ -4,7 +4,7 @@
 - 구성: 6파트 30챕터 + 실전 연습장(4사업장·미션 12개). 팀: 초파리 팀(인턴1 시아·X1·X2), 주판봇 팀(인턴2 모아·조수 하루·X3), 심판 박사. 라운드 결과 주판봇–초파리–초파리–주판봇–주판봇–초파리 → 최종 3 대 3.
 - 원자료 정정(목차 "바로잡은 곳"에 모음): DataInterview 정규방정식의 ŷ → y, R²/수정 R² 식 뒤바뀜, 2p − 2ln(L) = AIC, 가정 목록 Independence 중복·정규성 누락 / "Stochastic Regression" = SGD로 맞춘 선들 / Insightforge "T5%" 미사용 / Spearman 예제 검산 맞음 / Matt Lee "surey" → surely.
 - 데이터: 모두 tools/gen.py의 고정 씨앗으로 만든 교육용 예시. 라운드 데이터는 두 방법의 차이가 잘 보이는 씨앗을 골랐고, 각 대회 규칙 아래에 그 사실을 밝힘.
-- 검산: `python3 tools/verify_numbers.py` (statsmodels·scikit-learn 대조) 69항목 통과. 실전 연습장 미션: `python3 tools/test_practice.py`로 정답 조작을 흉내 내 12개 모두 통과 확인. 390·1280px 가로 넘침 0, 콘솔 오류 0 (`python3 tools/check.py`).
+- 검산: `python3 tools/verify_numbers.py` (statsmodels·scikit-learn 대조) 76항목 통과(2026-12-18 MAE·공식 한 장 숫자 7항목 추가). 실전 연습장 미션: `python3 tools/test_practice.py`로 정답 조작을 흉내 내 12개 모두 통과 확인. 390·1280px 가로 넘침 0, 콘솔 오류 0 (`python3 tools/check.py`).
 - 금지어 전체 검색 0건(독자 비하 별칭, 스킬 용어 규칙의 금지 표현 세 가지).
 - 표지: Genspark에서 받은 고해상도 픽셀아트 8장(2048×1152)을 `tools/import_covers.py`로 1600×900 WebP(220 KB 이하)·공유 그림·썸네일로 반영. 그림 내용에 맞춰 대체 글(alt)을 다시 씀.
 
@@ -19,3 +19,8 @@
 | P6 | AI 결과 판단력 | 3 | AI 판단 코너 11곳(모든 파트에 1곳 이상, 인포그래픽 오류 3곳 포함), 라운드마다 훈련 점수 함정 |
 | P7 | 존중하는 어조 | 3 | 안심 신호, 깔보는 표현 0, 금지 별칭 0 |
 | | **합계** | **21** | |
+
+## 2026-12-18 보충
+- 챕터 4에 MAE(절댓값 평균 빗나감) 꼭지 추가: 잔차 −5, +10, −5 → MAE 6.7 · RMSE 7.1, 공부 시간 표 MAE 0.90, 같은 MAE 5에서 RMSE 5 대 8.7 비교. 약어 풀이·지식 색인(lab:contrastsWith RMSE)·코드 줄 추가.
+- 새 쪽 `formulas.html`(공식 한 장): MLTUT 「Regression Formulas for AI」의 9개 공식을 이 시리즈 기호(β·η)로 다시 써서 숫자 예시·챕터 링크를 붙임. 기호 맞춰 읽기 표, AI 판단 코너(경사 하강 식의 2, α 두 뜻, 라쏘 1/n 대 1/2n, 음수 R², 정규방정식 조건), 확인 퀴즈 3문항. 그림은 옮기지 않음.
+- 상단 메뉴·목차 "읽는 법"·README 표에 링크. 외국어판 6개 언어는 ahnboat_translations 번역 메모리로 조립(새 문장만 번역).

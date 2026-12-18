@@ -201,6 +201,28 @@
    }
   },
   {
+   "id": "lab:concept/mae",
+   "type": "Metric",
+   "label": {
+    "ko": "절댓값 평균 빗나감(MAE)",
+    "en": "Mean absolute error"
+   },
+   "page": "part1_line",
+   "anchor": "#ch4",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "evaluation",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "definition": {
+    "ko": "빗나감 크기(절댓값)의 평균. 큰 빗나감을 RMSE보다 가볍게 센다"
+   }
+  },
+  {
    "id": "lab:concept/spring-analogy",
    "type": "Analogy",
    "label": {
@@ -528,6 +550,13 @@
    "s": "lab:concept/rmse",
    "p": "lab:relatedTo",
    "o": "lab:concept/sse",
+   "anchor": "#ch4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/mae",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/rmse",
    "anchor": "#ch4",
    "confidence": "high"
   },
